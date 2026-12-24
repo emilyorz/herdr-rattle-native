@@ -1,0 +1,39 @@
+#![dialect(Rust)]
+// SPDX-License-Identifier: Apache-2.0
+pub mod herdr_core;
+pub mod herdr_app;
+
+// Only terminal loss (not a normal exit) may re-enter the restart loop.
+#[total]
+pub fn restart(keep: bool, loss: bool) -> bool
+    ensures { result ≡ cond keep loss false }
+{ keep && loss }
+
+#[total]
+pub fn hold(parent_live: bool, seen: u64, news: u64) -> bool
+    ensures { result ≡ cond parent_live (ltb seen news) false }
+{ parent_live && seen < news }
+
+// At capacity, an update of an existing key must not remove another child.
+#[total]
+pub fn evict(count: u64, exists: bool) -> bool
+    ensures { result ≡ cond exists false (not (ltb count 255)) }
+{ !exists && count >= 255 }
+
+// A crash tail can contain all old reports. From the persisted and final
+// root words, count *one* transition or none, never the intermediate edges.
+#[total]
+pub fn recover(prev: u8, now: u8) -> bool
+    ensures { result ≡ cond (eqb prev 2) (not (eqb now 2)) false }
+{ prev == 2 && now != 2 }
+
+#[total]
+pub fn changed(same_word: bool, same_turn: bool) -> bool
+    ensures { result ≡ cond same_word (not same_turn) true }
+{ !same_word || !same_turn }
+
+// In a stream of snapshots, an omitted shared marker differs from Some(0).
+#[total]
+pub fn sync(turn: u64, next: u64, has: bool, had: bool, last: u64, before: u64) -> bool
+    ensures { result ≡ cond (eqb turn next) (cond has (cond had (not (eqb last before)) true) had) true }
+{ turn != next || (if has { !had || last != before } else { had }) }

@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: Apache-2.0
+// Root projection of herdr-core v0.1.23 status::apply/reset. Input is a decoded
+// OSC 7501 report, not a terminal byte stream. 0 clears the word, 6 is exit.
+#[total]
+pub fn next(prev: u8, event: u8, child: bool) -> u8
+    ensures { result ≡ cond (eqb event 6) 0 (cond child prev event) }
+{
+    if event == 6 { 0 } else if child { prev } else { event }
+}
+
+#[total]
+pub fn ended(prev: u8, now: u8) -> bool
+    ensures { result ≡ cond (eqb prev 2) (not (eqb now 2)) false }
+{
+    if prev == 2 { now != 2 } else { false }
+}
+
+#[total]
+pub fn stuck(prev: u8, now: u8) -> bool
+    ensures { result ≡ cond (eqb prev now) false (cond (eqb now 4) true (eqb now 5)) }
+{
+    // Blocked -> error is new for Core, even though the App won't ring twice.
+    (now == 4 || now == 5) && prev != now
+}
+
+#[total]
+pub fn root_report(event: u8, child: bool) -> bool
+    ensures { result ≡ cond child false (not (eqb event 6)) }
+{
+    event != 6 && !child
+}

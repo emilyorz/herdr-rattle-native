@@ -1,0 +1,8 @@
+/core/vendor/ghostty/
+/app/vendor/ghostty/
+/core/target/
+/app/target/
+/out/
+/.local/
+.DS_Store
+__pycache__/

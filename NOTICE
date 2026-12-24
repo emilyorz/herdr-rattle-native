@@ -1,0 +1,12 @@
+Herdr-Rattle Native — local experimental fork, not an upstream Herdr or Anthropic release.
+
+Based on Apache-2.0 sources:
+  https://github.com/herdrdev/herdr-core/tree/d21484342a1431b018f41e753b328ad049983649 (v0.1.23)
+  https://github.com/herdrdev/herdr-app/tree/4e6c8b3b3a146925aeae9069d4c06d328c2c44a1 (v0.1.21)
+See core/LICENSE, app/LICENSE, core/crates/herdr-core/THIRD-PARTY-NOTICES and app/THIRD-PARTY-NOTICES.
+Modified: build/link, Core status, turns, adoption, terminal retention and macOS split CSI input; App attention, synchronization, ordering and macOS copy fixture. Core serde_json lock and notices updated. Portions of the original status/model code retained as test oracles. Added Rattle decisions, C ABI integration and local trial tools.
+
+Rattle, Copyright 2026 Anthropic PBC. This product includes software developed at Anthropic PBC.
+Upstream https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56
+Apple Silicon port (compiler, library and static runtime): https://github.com/punnerud/rattle-macos/tree/e55aea5994e86983059ef7f77f05e139abdb7888
+See legal/RATTLE-LICENSE, legal/RATTLE-NOTICE, legal/RATTLE-THIRD-PARTY, legal/ANTT-LICENSE and legal/ANTT-NOTICE.md, and the referenced third-party notices in the corresponding upstream tree. No claim of upstream endorsement, reproducible bootstrap, or whole-application proof.

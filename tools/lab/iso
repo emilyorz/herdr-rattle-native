@@ -1,0 +1,5 @@
+set -eu
+ulimit -c 0
+D=$(cd "$(dirname "$0")" && pwd -P)
+cd "$D/work"
+exec /usr/bin/sandbox-exec -D LAB="$D" -f "$D/v0.sb" /usr/bin/env -i HOME="$D/home" TMPDIR="$D/tmp" PATH="$D/bin:/Library/Developer/CommandLineTools/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin" PYTHONDONTWRITEBYTECODE=1 SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk RATTLE_STORE="$D/store" RATTLE_BIN="$D/bin/rattle" RATTLE_PROVE_CACHE="$D/store/proof" RATTLE_PROVE_ARGS="--threads 3" RUSTC="$D/rust95/bin/rustc" "$@"
